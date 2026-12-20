@@ -1,0 +1,1 @@
+"""FoodieHub API route blueprints."""
