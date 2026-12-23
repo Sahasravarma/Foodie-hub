@@ -1,3 +1,5 @@
+import { PHOTO_URLS } from "./photoUrls";
+
 const descriptions = {
   "Masala Dosa": "Crispy dosa filled with spiced potato masala.",
   "Idli Sambar": "Soft steamed idlis with warm sambar.",
@@ -85,5 +87,3 @@ export const menuData = categories.flatMap(([category, names]) =>
     };
   }),
 );
-import { PHOTO_URLS } from "./photoUrls";
-
