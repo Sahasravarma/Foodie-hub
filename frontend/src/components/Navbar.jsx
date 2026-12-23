@@ -1,33 +1,27 @@
-import { useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
-
-export default function Navbar({ cartCount }) {
-  const { user, logout } = useAuth()
-  const [open, setOpen] = useState(false)
-  const navigate = useNavigate()
-  const logoutUser = () => { logout(); setOpen(false); navigate('/') }
-  const close = () => setOpen(false)
+export default function Navbar({ cartCount, onNavigate, currentUser, onAuth, onLogout }) {
   return (
-    <header className="navbar">
-      <Link className="brand" to="/" onClick={close}><span>🍲</span> FoodieHub</Link>
-      <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>☰</button>
-      <nav className={open ? 'nav-links open' : 'nav-links'}>
-        <NavLink to="/" onClick={close}>Home</NavLink>
-        <NavLink to="/menu" onClick={close}>Menu</NavLink>
-        <NavLink to="/about" onClick={close}>About</NavLink>
-        <NavLink to="/contact" onClick={close}>Contact</NavLink>
-        {user ? <>
-          <NavLink to="/wishlist" onClick={close}>Wishlist</NavLink>
-          <NavLink to="/orders" onClick={close}>My Orders</NavLink>
-          <NavLink to="/profile" onClick={close}>Profile</NavLink>
-          <button className="link-button" onClick={logoutUser}>Logout</button>
-        </> : <>
-          <NavLink to="/login" onClick={close}>Login</NavLink>
-          <NavLink className="nav-register" to="/register" onClick={close}>Register</NavLink>
-        </>}
-        <Link className="cart-pill" to="/cart" onClick={close}>🛒 Cart <b>{cartCount}</b></Link>
-      </nav>
-    </header>
-  )
+    <nav className="navbar">
+      <button className="brand" onClick={() => onNavigate("home")} aria-label="FoodieHub home">
+        <span>🍽️</span> FoodieHub
+      </button>
+      <div className="nav-links">
+        <button onClick={() => onNavigate("home")}>Home</button>
+        <button onClick={() => onNavigate("menu")}>Menu</button>
+        <button onClick={() => onNavigate("about")}>About</button>
+        <button onClick={() => onNavigate("contact")}>Contact</button>
+        {currentUser ? (
+          <>
+            <span className="user-name">Hi, {currentUser.name.split(" ")[0]}</span>
+            <button className="auth-nav-button" onClick={onLogout}>Sign out</button>
+          </>
+        ) : (
+          <>
+            <button className="auth-nav-button" onClick={() => onAuth("login")}>Sign in</button>
+            <button className="auth-nav-button register" onClick={() => onAuth("register")}>Register</button>
+          </>
+        )}
+        <button className="cart-nav" onClick={() => onNavigate("cart")}>🛒 Cart <span className="count">{cartCount}</span></button>
+      </div>
+    </nav>
+  );
 }
